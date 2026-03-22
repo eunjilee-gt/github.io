@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>포트폴리오 — 김도현</title> <!-- ✏️ 탭 제목 수정 -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Code+Pro:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ====================================================
+     🎨 색상 & 폰트 설정 — 여기서 전체 테마 변경 가능
+     ==================================================== */
+  :root {
+    --navy: #1a2332;        /* 배경/헤더 어두운 색 */
+    --navy-light: #243044;
+    --gold: #c9a84c;        /* 포인트 컬러 (골드) — 원하는 색으로 변경 가능 */
+    --gold-light: #e8c87a;
+    --cream: #f5f2eb;       /* 페이지 배경색 */
+    --text-dark: #1a2332;
+    --text-mid: #4a5568;
+    --text-light: #718096;
+    --border: rgba(201,168,76,0.25);
+    --card-bg: #ffffff;
+    --section-bg: #faf9f6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+  /* 네비게이션 */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    border-bottom: 1px solid var(--gold);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* 히어로 섹션 */
+  .hero {
+    background: var(--navy);
+    padding: 5rem 3rem;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 40px,
+      rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 40px,
+      rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px
+    );
+    pointer-events: none;
+  }
+
+  .hero-avatar {
+    flex-shrink: 0;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, #a07830 100%);
+    border: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: var(--navy);
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-family: 'Source Code Pro', monospace;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #ffffff;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Lato', sans-serif;
+    font-size: 18px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 28px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .hero-cta:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  section {
+    padding: 4rem 3rem;
+  }
+
+  section:nth-child(even) {
+    background: var(--section-bg);
+  }
+
+  .section-header { margin-bottom: 2.5rem; }
+
+  .section-label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .section-rule {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin-top: 0.75rem;
+  }
+
+  /* 소개 섹션 */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.85;
+  }
+
+  .about-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .fact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+  }
+
+  .fact-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 2px;
+  }
+
+  .fact-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* 기술스택 섹션 */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-category {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    position: relative;
+  }
+
+  .skill-category::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .skill-cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .skill-tag {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: #7a5c1e;
+  }
+
+  /* 프로젝트 섹션 */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+
+  .project-card:hover::after { transform: scaleX(1); }
+  .project-card:hover { border-color: var(--gold-light); transform: translateY(-2px); }
+
+  .project-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: rgba(201,168,76,0.15);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--text-mid);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+  .project-tag {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.05em;
+  }
+
+  /* 연락처 섹션 */
+  .contact-inner {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+  }
+
+  .contact-copy { flex: 1; }
+
+  .contact-copy p {
+    color: var(--text-mid);
+    font-size: 16px;
+    margin-bottom: 2rem;
+    line-height: 1.85;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 14px;
+    color: var(--text-mid);
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .contact-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  .contact-icon { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .contact-divider { width: 1px; background: var(--border); align-self: stretch; }
+
+  .contact-quote { flex: 0 0 260px; }
+
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 1.5rem;
+    background: var(--card-bg);
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 0.75rem;
+  }
+
+  .quote-attr { font-size: 12px; color: var(--text-light); letter-spacing: 0.05em; }
+
+  footer {
+    background: var(--navy);
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--gold);
+  }
+
+  .footer-text { font-size: 12px; color: rgba(255,255,255,0.35); }
+  .footer-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 16px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.5s 0.1s both; }
+  .hero-name    { animation: fadeUp 0.5s 0.25s both; }
+  .hero-title   { animation: fadeUp 0.5s 0.4s both; }
+  .hero-cta     { animation: fadeUp 0.5s 0.55s both; }
+  .hero-avatar  { animation: fadeUp 0.5s 0.05s both; }
+</style>
+</head>
+<body>
+
+<!-- ====================================================
+  ✏️ 네비게이션 — 로고 이니셜과 메뉴 링크 수정
+==================================================== -->
+<nav>
+  <div class="nav-logo">KDH</div> <!-- ✏️ 이니셜 변경 -->
+  <ul class="nav-links">
+    <li><a href="#about">소개</a></li>
+    <li><a href="#skills">기술스택</a></li>
+    <li><a href="#projects">프로젝트</a></li>
+    <li><a href="#contact">연락처</a></li>
+  </ul>
+</nav>
+
+<!-- ====================================================
+  ✏️ 히어로 섹션 — 이름, 직함, 한 줄 소개 수정
+==================================================== -->
+<div class="hero">
+  <div class="hero-avatar">K</div> <!-- ✏️ 이니셜 1글자 -->
+  <div class="hero-text">
+    <div class="hero-eyebrow">// Full-Stack Developer</div> <!-- ✏️ 직종 -->
+    <h1 class="hero-name">김도현</h1>                       <!-- ✏️ 이름 -->
+    <p class="hero-title">사용자 중심의 서비스를 만드는 개발자</p> <!-- ✏️ 한 줄 소개 -->
+    <a class="hero-cta" href="#projects">프로젝트 보기</a>
+  </div>
+</div>
+<div class="gold-divider"></div>
+
+<!-- ====================================================
+  ✏️ 소개 (About) 섹션
+==================================================== -->
+<section id="about">
+  <div class="section-header">
+    <div class="section-label">// 01. about</div>
+    <h2 class="section-title">소개</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <!-- ✏️ 자기소개 문단 자유롭게 수정 -->
+      <p>안녕하세요. 5년 경력의 풀스택 개발자 <strong>김도현</strong>입니다.</p>
+      <br>
+      <p>사용자 경험과 코드 품질을 동시에 추구합니다. 복잡한 문제를 단순하고 명확한 솔루션으로 풀어내는 과정을 즐기며, 팀과 함께 성장하는 개발 문화를 지향합니다.</p>
+      <br>
+      <p>현재는 스타트업에서 백엔드 아키텍처 설계 및 API 개발을 담당하고 있으며, 사이드 프로젝트를 통해 다양한 기술을 탐구합니다.</p>
+    </div>
+    <div class="about-facts">
+      <!-- ✏️ fact-label: 항목명, fact-value: 내용 수정 -->
+      <div class="fact-item">
+        <div>
+          <div class="fact-label">경력</div>
+          <div class="fact-value">5년 이상</div>
+        </div>
+      </div>
+      <div class="fact-item">
+        <div>
+          <div class="fact-label">위치</div>
+          <div class="fact-value">서울, 대한민국</div>
+        </div>
+      </div>
+      <div class="fact-item">
+        <div>
+          <div class="fact-label">현재 상태</div>
+          <div class="fact-value">오픈 투 기회</div>
+        </div>
+      </div>
+      <div class="fact-item">
+        <div>
+          <div class="fact-label">전공</div>
+          <div class="fact-value">컴퓨터공학</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="gold-divider"></div>
+
+<!-- ====================================================
+  ✏️ 기술스택 섹션 — 카테고리명과 태그 수정
+  태그 추가: <span class="skill-tag">기술명</span> 복사해서 붙여넣기
+==================================================== -->
+<section id="skills">
+  <div class="section-header">
+    <div class="section-label">// 02. skills</div>
+    <h2 class="section-title">기술 스택</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="skill-cat-title">Frontend</div> <!-- ✏️ 카테고리명 -->
+      <div class="skill-tags">
+        <!-- ✏️ 기술 태그 추가/삭제/수정 -->
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Next.js</span>
+        <span class="skill-tag">Tailwind CSS</span>
+        <span class="skill-tag">Vue.js</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Backend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">Express</span>
+        <span class="skill-tag">GraphQL</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">DB &amp; Infra</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Redis</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">AWS</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="gold-divider"></div>
+
+<!-- ====================================================
+  ✏️ 프로젝트 섹션
+  카드 추가: <div class="project-card">...</div> 블록 복사해서 붙여넣기
+==================================================== -->
+<section id="projects">
+  <div class="section-header">
+    <div class="section-label">// 03. projects</div>
+    <h2 class="section-title">프로젝트</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="projects-grid">
+
+    <!-- ✏️ 프로젝트 카드 1 -->
+    <div class="project-card">
+      <div class="project-number">01</div>
+      <div class="project-title">커머스 플랫폼 리뉴얼</div>
+      <div class="project-desc">레거시 모놀리식 구조를 마이크로서비스로 전환, 응답속도 40% 개선 및 결제 전환율 향상에 기여.</div>
+      <div class="project-stack">
+        <span class="project-tag">React</span>
+        <span class="project-tag">Node.js</span>
+        <span class="project-tag">PostgreSQL</span>
+        <span class="project-tag">Docker</span>
+      </div>
+    </div>
+
+    <!-- ✏️ 프로젝트 카드 2 -->
+    <div class="project-card">
+      <div class="project-number">02</div>
+      <div class="project-title">실시간 협업 메모 앱</div>
+      <div class="project-desc">WebSocket 기반 실시간 동기화 구현. 1,000명 동시 접속 환경에서 안정적 동작 확인.</div>
+      <div class="project-stack">
+        <span class="project-tag">Next.js</span>
+        <span class="project-tag">Socket.io</span>
+        <span class="project-tag">Redis</span>
+        <span class="project-tag">TypeScript</span>
+      </div>
+    </div>
+
+    <!-- ✏️ 프로젝트 카드 3 -->
+    <div class="project-card">
+      <div class="project-number">03</div>
+      <div class="project-title">AI 일정 관리 서비스</div>
+      <div class="project-desc">LLM API를 활용한 자연어 일정 등록·검색 기능. 개인 사이드 프로젝트로 300+ 활성 사용자 달성.</div>
+      <div class="project-stack">
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">OpenAI</span>
+        <span class="project-tag">AWS</span>
+      </div>
+    </div>
+
+    <!-- ✏️ 프로젝트 카드 4 -->
+    <div class="project-card">
+      <div class="project-number">04</div>
+      <div class="project-title">오픈소스 CLI 도구</div>
+      <div class="project-desc">개발 환경 자동 세팅을 위한 CLI 도구. GitHub 500+ 스타, 커뮤니티 기여자 20+명.</div>
+      <div class="project-stack">
+        <span class="project-tag">Node.js</span>
+        <span class="project-tag">Shell</span>
+        <span class="project-tag">GitHub Actions</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+<div class="gold-divider"></div>
+
+<!-- ====================================================
+  ✏️ 연락처 섹션 — 이메일, GitHub, LinkedIn 주소 수정
+==================================================== -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-label">// 04. contact</div>
+    <h2 class="section-title">연락처</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-copy">
+      <p>새로운 기회, 협업, 또는 단순한 기술적 대화도 환영합니다. 언제든지 편하게 연락주세요.</p>
+      <div class="contact-links">
+        <!-- ✏️ href="mailto:your@email.com" 형식으로 이메일 수정 -->
+        <a class="contact-link" href="mailto:hello@kimdohyun.dev">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          hello@kimdohyun.dev <!-- ✏️ 이메일 주소 -->
+        </a>
+        <!-- ✏️ href="https://github.com/아이디" 로 수정 -->
+        <a class="contact-link" href="https://github.com/kimdohyun">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          github.com/kimdohyun <!-- ✏️ GitHub 주소 -->
+        </a>
+        <!-- ✏️ href="https://linkedin.com/in/아이디" 로 수정 -->
+        <a class="contact-link" href="https://linkedin.com/in/kimdohyun">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/kimdohyun <!-- ✏️ LinkedIn 주소 -->
+        </a>
+      </div>
+    </div>
+    <div class="contact-divider"></div>
+    <div class="contact-quote">
+      <div class="quote-block">
+        <!-- ✏️ 개발 철학 / 좋아하는 인용구로 변경 -->
+        <div class="quote-text">"좋은 코드는 읽는 사람에게 의도가 명확히 전달되어야 한다."</div>
+        <div class="quote-attr">개발 철학</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+  ✏️ 푸터 — 이름 및 연도 수정
+==================================================== -->
+<footer>
+  <div class="footer-text">© 2024 김도현. All rights reserved.</div> <!-- ✏️ 연도, 이름 -->
+  <div class="footer-logo">KDH</div> <!-- ✏️ 이니셜 -->
+</footer>
+
+</body>
+</html>
